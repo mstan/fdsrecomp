@@ -15,3 +15,5 @@ set(NESRECOMP_DISK_SOURCES
     "${FDSRECOMP_ROOT}/runner/cyc/cyc_fds_bios.c"
     "${FDSRECOMP_ROOT}/runner/cyc/cyc_disk_action.c")
 set(NESRECOMP_DISK_BIOS_SOURCE "${FDSRECOMP_ROOT}/runner/cyc/cyc_fds_bios.c")
+set(NESRECOMP_DISK_TOOLS_DIR "${FDSRECOMP_ROOT}/tools/cyc")
+set(NESRECOMP_DISK_RUNTIME_DIR "${FDSRECOMP_ROOT}/runner/cyc")

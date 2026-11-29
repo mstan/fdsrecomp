@@ -63,7 +63,7 @@ add_test(NAME cyc_console_audio_pcm
 
 get_property(fds_tests DIRECTORY PROPERTY TESTS)
 set_tests_properties(${fds_tests} PROPERTIES ENVIRONMENT
-    "PYTHONPATH=${FDSRECOMP_ROOT}/tools/cyc;NESRECOMP_ROOT=${NESRECOMP_ROOT};NESRECOMP_TEST_RUNTIME=${FDSRECOMP_ROOT}/runner/cyc")
+    "PYTHONPATH=${FDSRECOMP_ROOT}/tools/cyc;NESRECOMP_TEST_DISK_TOOLS=${FDSRECOMP_ROOT}/tools/cyc;NESRECOMP_ROOT=${NESRECOMP_ROOT};NESRECOMP_TEST_RUNTIME=${FDSRECOMP_ROOT}/runner/cyc")
 add_test(NAME fds_native_runtime COMMAND ${Python3_EXECUTABLE}
     "${FDSRECOMP_ROOT}/tools/cyc/test_cyc_fds_runtime.py"
     --recompiler $<TARGET_FILE:NESRecomp> --interp $<TARGET_FILE:cyc_interp>
