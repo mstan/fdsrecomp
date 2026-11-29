@@ -1,0 +1,12 @@
+build*/
+generated/
+__pycache__/
+*.pyc
+*.fds
+*.qd
+*.rom
+*.bin
+*.nes
+*.sav
+*.fdssave
+*.log

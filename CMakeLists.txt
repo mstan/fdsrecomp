@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(fdsrecomp LANGUAGES C CXX)
+include(cmake/provider.cmake)
+add_subdirectory(recompiler)
+include(CTest)
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()
