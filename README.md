@@ -28,6 +28,23 @@ Build just the compiler with `-S recompiler`; `-DBUILD_TESTING=OFF` omits tests
 from the top-level build. HLE is the default; an explicit
 `-DNESRECOMP_PPU_IMPL=LLE` selects the reference PPU implementation.
 
+## Windows CLI
+
+The Releases page carries `fdsrecomp-cli-windows-x86_64.zip`: the compiler plus
+a `fdsrecomp` command that turns your own disk image and FDS BIOS into a
+buildable C source folder (a static library, not a playable port):
+
+```powershell
+fdsrecomp --version
+fdsrecomp info --disk game.fds
+fdsrecomp build --disk game.fds --bios disksys.rom --output out
+powershell -File out\build.ps1
+```
+
+The generated folder contains code derived from your disk image and BIOS; keep
+it private. To build the same zip, install Python 3.12 and PyInstaller, then
+run `py -3.12 tools/build_cli.py` (output in `build/cli-release/`).
+
 ## Game repositories
 
 Games carry `fdsrecomp` and `recomp-ui` submodules. Their CMake entry point is:
