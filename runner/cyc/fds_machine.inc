@@ -14,6 +14,7 @@ bool cyc_load_fds(const uint8_t *bios, size_t bios_size, const uint8_t *image, s
     nes_fds_cart_info(&hw_cart.info);
     hw_prg_modified = false;
     hw_prg_data_modified = false;
+    hw_rom_reads_refresh();
     prg_hash_valid = false;
     hw_cart.prg = prg;
     hw_cart.prg_len = NES_FDS_BIOS_BYTES;
