@@ -24,7 +24,7 @@ scenario byte (the file's second byte) picks what follows:
   1 request    load disk 1 side B, retrying every 30 frames (a game that asks
                the BIOS and shows its error)
   2 watch      wait for the disk to come out ($4032.0, polled once a frame),
-               then go in, then load side B; on failure watch again (Otocky,
+               then go in, then load side B; on failure watch again (several owner titles:
                Esper Dream, Nazo no Murasame-jou)
   3 none       nothing touches the drive
   4 poller     poll $4032 once a frame and never ask for a disk

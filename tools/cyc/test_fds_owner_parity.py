@@ -10,7 +10,7 @@ every cycle, memories, picture, and the hardware state including the drive).
   python tools/cyc/test_fds_owner_parity.py --exe build/fds-smb2j/nes_game.exe \\
       --interp build/fds-cyc/cyc_interp.exe --bios bios/disksys.rom \\
       --case smb2j,800,smb2j.fds --case nodisk,300,smb2j.fds,--fds-boot-disk,none \\
-      --case otocky,3000,otocky.fds,--fds-event,1199:eject,--fds-event,1258:insert=1 --out out/
+      --case swap,3000,game.fds,--fds-event,1199:eject,--fds-event,1258:insert=1 --out out/
 """
 import argparse
 from pathlib import Path

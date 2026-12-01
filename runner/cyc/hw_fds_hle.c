@@ -31,12 +31,12 @@
  *     is not the one in the drive: eject at the end of the frame, hold the
  *     drive empty for SWAP_HOLD frames, insert that side. The BIOS is then in
  *     its ~40-frame wait before it starts the motor (measured on disksys.rom:
- *     the header check at Otocky f=717 reached the $4032 disk test at f=756),
+ *     the header check at f=717 in one owner image reached the $4032 disk test at f=756),
  *     so the call finds the side it asked for and never fails. A request the
  *     drive already satisfies, one matching several sides (ambiguous) or none
  *     changes nothing; each is a ring event with its evidence.
  *   A program that waits for the player. Games that ask for a side on screen
- *     and watch $4032 for the disk to come out (Otocky, Esper Dream, Nazo no
+ *     and watch $4032 for the disk to come out (several owner titles, e.g. Esper Dream, Nazo no
  *     Murasame-jou) make no BIOS call until it has gone out and back in, so
  *     there is no ID to read yet. Once the drive has gone idle after a disk
  *     access and the program has then polled $4032 in WAIT_POLLS frames
