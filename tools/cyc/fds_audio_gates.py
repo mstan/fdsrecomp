@@ -33,9 +33,9 @@ frames rule) is run on a cyc build and on nesref, and compared three ways:
           synthesis from output-stage differences. --pcm-window A:B limits it
           to frames A..B.
 
-  python tools/cyc/fds_audio_gates.py --cyc build/fds-otocky/nes_game.exe --image Otocky.fds \\
+  python tools/cyc/fds_audio_gates.py --cyc build/fds-game/nes_game.exe --image game.fds \\
       --bios disksys.rom --input route.txt --frames 3500:6400 --nesref F:/Projects/nesref_wt-fds/nesref.exe \\
-      --out out/otocky [--state-frames active|A:B|a,b] [--pcm-window A:B]
+      --out out/game [--state-frames active|A:B|a,b] [--pcm-window A:B]
 
 Writes into --out: cyc.wav, nesref.wav, cyc.frames, cyc.ring, script.txt,
 state.jsonl, abaudio.json, and a summary (stdout).

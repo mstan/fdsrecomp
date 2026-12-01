@@ -30,7 +30,7 @@ machines number frames differently (measured and printed).
   python tools/cyc/fds_oracle_gates.py --gate nodisk  --cyc build/.../cyc_interp.exe \\
       --nesref F:/Projects/nesref_wt-fds/nesref.exe --image smb2j.fds --bios disksys.rom --out out/
   python tools/cyc/fds_oracle_gates.py --gate boot ...     # SMB2J, disk in at power-on
-  python tools/cyc/fds_oracle_gates.py --gate otocky --image otocky.fds ...
+  python tools/cyc/fds_oracle_gates.py --gate side-swap --image game.fds ...   # eject at f=1199, side B in at f=1258
   python tools/cyc/fds_oracle_gates.py --gate input --input route.txt --frames 3200:3950 ...
       # any cyc --input route (buttons and DISK_ lines), disk in at power-on
 """
@@ -331,7 +331,7 @@ def pairing_offset(cyc, ref_ram, frames):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--gate', choices=['nodisk', 'boot', 'otocky', 'input'], required=True)
+    ap.add_argument('--gate', choices=['nodisk', 'boot', 'side-swap', 'input'], required=True)
     ap.add_argument('--input', type=Path, help='--gate input: the cyc --input route both machines run')
     ap.add_argument('--cyc', type=Path, required=True, help='cyc_interp or a compiled FDS program')
     ap.add_argument('--cyc-args', default='', help='extra cyc arguments (space separated)')
