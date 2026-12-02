@@ -4,6 +4,11 @@ include_directories(${NESRECOMP_DISK_INCLUDE_DIRS})
 add_subdirectory("${NESRECOMP_ROOT}/runner/cyc" nes-tests)
 set(CYC_TEST_BOARD_SOURCES "${NESRECOMP_ROOT}/runner/cyc/hw_mapper.c" "${NESRECOMP_ROOT}/runner/cyc/vendor/emu2413/emu2413.c" ${NESRECOMP_DISK_SOURCES})
 include("${NESRECOMP_ROOT}/runner/cyc/cyc.cmake")
+# The engine's shared runtime (cmake/NesSharedRuntime.cmake, include_guard GLOBAL) was
+# first included inside nes-tests, so its link_libraries() does not reach this
+# directory. The board tests below compile the same engine sources (cyc_state.c and
+# others include the shared cores' headers), so they link it here too.
+link_libraries(nes_shared_runtime)
 set(NESRECOMP_NESTED_BUILD_ARGS --toolchain "${CMAKE_CURRENT_BINARY_DIR}/nes-tests/nested_build.json")
 add_executable(cyc_fds_hle_plan_test "${FDSRECOMP_ROOT}/runner/cyc/fds_hle_plan_test.c")
 add_test(NAME cyc_fds_hle_plan_test COMMAND cyc_fds_hle_plan_test)
